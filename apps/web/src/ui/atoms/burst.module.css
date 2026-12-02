@@ -1,0 +1,147 @@
+/*
+ * Moments: the mark's two shapes, used as gestures.
+ *
+ *   A solid ring moving outward   something landed (a decision, a follow-through)
+ *   A dashed ring                 something is open (a question, a released slot)
+ *   A ring moving inward          something was settled
+ *
+ * Vermilion is used only where a decision is involved.
+ */
+.burst {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  --delay: 0ms;
+}
+/* Wait for the token to arrive. */
+.delayed {
+  --delay: calc(var(--token) - 60ms);
+}
+.ring {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1rem;
+  height: 1rem;
+  margin: -0.5rem 0 0 -0.5rem;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  opacity: 0;
+}
+
+/* ── decision: the disc has landed; a shock wave goes out, as in the intro ─ */
+.decision .ring {
+  animation: wave-out 720ms var(--ease) var(--delay) both;
+}
+.decision .ring:first-child {
+  border-color: var(--accent);
+  border-width: 2.5px;
+}
+.decision .ring:last-child {
+  animation-delay: calc(var(--delay) + 110ms);
+  border-width: 1.5px;
+}
+
+/* ── raised: the account now needs a decision ───────────────────────────── */
+.raised .ring {
+  border-color: var(--accent);
+  animation: wave-out 640ms var(--ease) both;
+}
+.raised .ring:last-child {
+  animation-delay: 140ms;
+  border-width: 1.5px;
+}
+
+/* ── done: what was agreed was carried out; solid ink ───────────────────── */
+.done .ring {
+  animation: wave-out 680ms var(--ease) both;
+}
+.done .ring:last-child {
+  display: none;
+}
+
+/* ── question: an open ring goes out, turning ───────────────────────────── */
+.question .ring {
+  border-style: dashed;
+  border-color: var(--ink-muted);
+  animation: open-out 900ms var(--ease) both;
+}
+.question .ring:last-child {
+  display: none;
+}
+
+/* ── released: the disc has gone; the open ring is back, and settles ─────── */
+.released .ring {
+  border-style: dashed;
+  border-color: var(--accent);
+  animation: open-in 760ms var(--ease) both;
+}
+.released .ring:last-child {
+  display: none;
+}
+
+/* ── settled: the tension is gone; a ring closes in and disappears ───────── */
+.settled .ring {
+  border-color: var(--ink-muted);
+  animation: wave-in 680ms var(--ease) both;
+}
+.settled .ring:last-child {
+  animation-delay: 120ms;
+  border-width: 1.5px;
+}
+
+@keyframes wave-out {
+  from {
+    opacity: 0.9;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 0;
+    transform: scale(3.2);
+  }
+}
+@keyframes wave-in {
+  from {
+    opacity: 0;
+    transform: scale(3.2);
+  }
+  40% {
+    opacity: 0.8;
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+@keyframes open-out {
+  from {
+    opacity: 0.9;
+    transform: scale(0.9) rotate(0deg);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.8) rotate(200deg);
+  }
+}
+@keyframes open-in {
+  from {
+    opacity: 0;
+    transform: scale(2.6) rotate(-160deg);
+  }
+  50% {
+    opacity: 0.9;
+  }
+  to {
+    opacity: 0;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .burst {
+    display: none;
+  }
+}

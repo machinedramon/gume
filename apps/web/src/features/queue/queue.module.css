@@ -1,0 +1,296 @@
+/* Two regions side by side, each as tall as the stage. Neither scrolls the page. */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(22rem, 27rem) minmax(0, 1fr);
+  /* The row is exactly as tall as the stage; without this it grows to fit
+     its content and pushes the page taller than the screen. */
+  grid-template-rows: minmax(0, 1fr);
+  gap: var(--s4);
+  height: 100%;
+  min-height: 0;
+}
+.queue {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  min-height: 0;
+}
+.pane {
+  min-width: 0;
+  min-height: 0;
+  view-transition-name: pane;
+}
+
+/* ── Toolbar ────────────────────────────────────────────────────────────── */
+/*
+ * During a view transition each row is its own layer and is no longer clipped
+ * by the list, so rows scrolled above the list would be painted over the
+ * search box and the filters. The toolbar is therefore a layer too, opaque
+ * and above the rows; its bottom padding covers the gap down to the list.
+ */
+.toolbar {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: var(--s2);
+  margin-bottom: calc(var(--s3) * -1);
+  padding-bottom: var(--s3);
+  background: var(--paper);
+  view-transition-name: queue-toolbar;
+}
+.searchRow {
+  display: flex;
+  gap: var(--s2);
+}
+.searchWrap {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+.searchWrap > svg {
+  position: absolute;
+  left: 0.875rem;
+  top: 50%;
+  width: 1rem;
+  height: 1rem;
+  transform: translateY(-50%);
+  color: var(--ink-muted);
+  pointer-events: none;
+}
+.search {
+  width: 100%;
+  min-height: 2.5rem;
+  padding: 0 var(--s3) 0 2.375rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  font-size: var(--text-sm);
+  transition:
+    border-color var(--fast) var(--ease),
+    box-shadow var(--fast) var(--ease);
+}
+.search:focus-visible {
+  outline: none;
+  border-color: var(--focus);
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+.sort {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  color: var(--ink-soft);
+  flex: none;
+}
+.sort svg {
+  width: 1rem;
+  height: 1rem;
+  pointer-events: none;
+}
+.sort:focus-within {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+/* A native select laid invisibly over the round button. */
+.sortSelect {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.statusFilters {
+  display: flex;
+  gap: 0.25rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.3125rem 0.6875rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: rgb(var(--ink-rgb) / 0.06);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--fast) var(--ease),
+    color var(--fast) var(--ease);
+}
+.filter:hover {
+  background: rgb(var(--ink-rgb) / 0.1);
+}
+.filter[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.filterCount {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  opacity: 0.6;
+}
+
+/* ── List: the only part of the queue that scrolls ──────────────────────── */
+.list {
+  /* Positioned, so screen-reader-only text inside is clipped with the rest
+     instead of stretching the page. */
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin: 0 calc(var(--s2) * -1);
+  padding: 0 var(--s2) var(--s2);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.group + .group {
+  margin-top: var(--s2);
+}
+.groupHead {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s2);
+  padding: 0 var(--s2) 0.3125rem;
+}
+.groupTitle {
+  font-size: var(--text-xs);
+  font-weight: 650;
+  color: var(--ink-soft);
+}
+.groupCount {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  color: var(--ink-muted);
+}
+.rows {
+  display: grid;
+  gap: 0.375rem;
+}
+.row {
+  display: grid;
+  grid-template-columns: 1.125rem minmax(0, 1fr);
+  gap: 0 0.625rem;
+  padding: 0.5625rem 0.875rem 0.625rem 0.75rem;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  text-decoration: none;
+  transition:
+    box-shadow var(--base) var(--ease),
+    transform var(--base) var(--ease),
+    background-color var(--fast) var(--ease);
+}
+.row:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+/* Selected: lifted, with an ink ring. */
+.row[aria-current='page'] {
+  background: var(--surface-raised);
+  box-shadow:
+    0 0 0 2px var(--ink),
+    var(--shadow-md);
+}
+/* Where a token lands. */
+.lead {
+  display: grid;
+  justify-items: center;
+  padding-top: 0.25rem;
+}
+/* The spot a moment is drawn around. */
+.leadMark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 1rem;
+  height: 1rem;
+}
+.statusSpot {
+  position: relative;
+  display: inline-flex;
+}
+.infoMark {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: var(--hatch);
+  outline: 1.5px dashed var(--ink-muted);
+  outline-offset: -1.5px;
+}
+.body {
+  display: grid;
+  gap: 0.375rem;
+  min-width: 0;
+}
+.rowTop {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  min-width: 0;
+}
+.name {
+  font-family: var(--font-display);
+  font-size: 1.1875rem;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.acv {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.time {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--s3);
+}
+.days {
+  min-width: 3.75rem;
+  font-size: var(--text-xs);
+  font-weight: 560;
+  color: var(--ink-soft);
+  text-align: right;
+}
+.empty {
+  flex: 1;
+  display: grid;
+  place-items: center;
+}
+
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* One region at a time: the queue on the index, the account on its own screen. */
+  .rows {
+    gap: var(--s2);
+  }
+  /* The five filters share the row equally; the counts make way. */
+  .statusFilters {
+    overflow: visible;
+  }
+  .filter {
+    flex: 1;
+    justify-content: center;
+    padding: 0.375rem 0.25rem;
+  }
+  .filterCount {
+    display: none;
+  }
+  .layout[data-view='detail'] .queue,
+  .layout[data-view='queue'] .pane {
+    display: none;
+  }
+}

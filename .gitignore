@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.log
+test-results/
+playwright-report/
+.DS_Store
+# The 4K film is made by scripts/make-film.mjs (FILM_SCALE=2); only the 1080p one is served.
+apps/web/public/media/*-4k.mp4
+# Thumbnails and copies prepared for uploading the videos elsewhere.
+youtube/

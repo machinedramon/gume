@@ -1,0 +1,79 @@
+/* The owner view scrolls inside the app frame, not the page. */
+.scroll {
+  /* Positioned, so screen-reader-only text inside is clipped with the rest
+     instead of stretching the page. */
+  position: relative;
+  height: 100%;
+  overflow-y: auto;
+  view-transition-name: pane;
+}
+.page {
+  display: grid;
+  gap: var(--s4);
+  max-width: 46rem;
+  margin: 0 auto;
+  padding-bottom: var(--s5);
+}
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+.lede {
+  margin-top: var(--s1);
+  color: var(--ink-soft);
+}
+.card {
+  display: grid;
+  gap: var(--s4);
+  padding: var(--s5);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+}
+.cardTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+}
+.assignee {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+.spot {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+}
+.what {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+.what a {
+  color: var(--ink);
+  text-underline-offset: 3px;
+}
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s5);
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+}
+.facts strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}

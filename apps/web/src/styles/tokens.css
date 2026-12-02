@@ -1,0 +1,161 @@
+/*
+ * Gume design tokens.
+ *
+ * The identity is built from the product's own idea, and every token below
+ * serves one of four rules:
+ *
+ *   1. Ink on warm paper, with soft shapes: calm enough to work in all day.
+ *   2. One accent. Vermilion means "this needs your decision" and nothing
+ *      else: a risk signal, an account to act on, one of your interventions.
+ *      Contract value is never coloured.
+ *   3. Line is evidence. Solid = observed. Hatched or dashed = unknown or
+ *      unverified. Filled = agreed.
+ *   4. Figures are set in a monospaced face so columns of numbers align.
+ *
+ * There are two themes. Components never name a colour directly: they use
+ * these tokens, and "ink" and "paper" swap places in the dark theme. Tints of
+ * ink and paper are written as rgb(var(--ink-rgb) / alpha) so they follow.
+ */
+:root {
+  color-scheme: light;
+
+  /* Paper and ink */
+  --paper-rgb: 241 239 233;
+  --ink-rgb: 22 21 15;
+  --paper: #f1efe9;
+  --surface: #fdfcfa;
+  --surface-raised: #ffffff;
+  --surface-sunk: #ece9e1;
+  --ink: #16150f;
+  --ink-strong: #000000;
+  --ink-soft: #45443c;
+  --ink-muted: #6b695f;
+  --line: #d9d5ca;
+  --line-strong: #b4afa1;
+
+  /* The one accent */
+  --accent: #dc4520;
+  --accent-ink: #b0320e;
+  --accent-strong: #7c2408;
+  --accent-tint: #fae4da;
+  --token-shadow: rgb(176 50 14 / 0.4);
+
+  /*
+   * "Filled": the look of something agreed (the tray, a saved-plan notice, a
+   * toast). In the light theme that is solid ink. In the dark theme solid ink
+   * would be a white slab, so it is a raised dark surface with a hairline.
+   */
+  --solid-bg: #16150f;
+  --solid-fg: #f1efe9;
+  --solid-fg-rgb: 241 239 233;
+  --solid-edge: transparent;
+
+  --focus: #1f5fbf;
+  --focus-ring: rgb(31 95 191 / 0.2);
+  --scrim: rgb(22 21 15 / 0.38);
+  --skeleton-a: #e4e0d6;
+  --skeleton-b: #f1efe9;
+
+  --shadow-sm: 0 1px 2px rgb(22 21 15 / 0.05);
+  --shadow-md: 0 1px 2px rgb(22 21 15 / 0.05), 0 12px 28px -16px rgb(22 21 15 / 0.22);
+  --shadow-lg: 0 2px 6px rgb(22 21 15 / 0.06), 0 32px 64px -24px rgb(22 21 15 / 0.38);
+
+  /* Hatching: the mark for "we do not know" */
+  --hatch: repeating-linear-gradient(135deg, rgb(var(--ink-rgb) / 0.13) 0 1px, transparent 1px 6px);
+
+  /* Type */
+  --font-ui: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', 'Inter Variable', system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', Consolas, monospace;
+  --text-2xs: 0.6875rem;
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-md: 0.9375rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2.25rem;
+
+  /* Space: a 4px scale */
+  --s1: 0.25rem;
+  --s2: 0.5rem;
+  --s3: 0.75rem;
+  --s4: 1rem;
+  --s5: 1.5rem;
+  --s6: 2rem;
+  --s7: 3rem;
+
+  /* Soft, generous corners: this is an app you hold, not a printed table */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 26px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-token: cubic-bezier(0.5, 0, 0.1, 1.15);
+  --fast: 120ms;
+  --base: 220ms;
+  --slow: 380ms;
+  --token: 620ms;
+}
+
+/*
+ * Dark theme. Applied when the person chose it, or when they chose nothing
+ * and their system asks for dark. Ink becomes light and paper becomes dark;
+ * the accent is lifted so it keeps its contrast on a dark ground.
+ */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  /*
+   * "Dim": a soft dark, closer to charcoal than to black. Contrast is lower
+   * than a true-black theme on purpose, so it rests the eyes, and the warm
+   * tint keeps it related to the paper of the light theme.
+   */
+  --paper-rgb: 32 31 28;
+  --ink-rgb: 240 238 232;
+  --paper: #201f1c;
+  --surface: #2a2926;
+  --surface-raised: #33322e;
+  --surface-sunk: #3a3935;
+  --ink: #f0eee8;
+  --ink-strong: #ffffff;
+  --ink-soft: #d2cfc6;
+  --ink-muted: #a5a298;
+  --line: #3d3c37;
+  --line-strong: #5b5951;
+
+  --accent: #f26239;
+  --accent-ink: #ffa88c;
+  --accent-strong: #ffd0bf;
+  --accent-tint: #4d2a1b;
+  --token-shadow: rgb(0 0 0 / 0.45);
+
+  --solid-bg: #3a3935;
+  --solid-fg: #f0eee8;
+  --solid-fg-rgb: 240 238 232;
+  --solid-edge: rgb(255 255 255 / 0.09);
+
+  --focus: #8ab6ff;
+  --focus-ring: rgb(138 182 255 / 0.28);
+  --scrim: rgb(0 0 0 / 0.5);
+  --skeleton-a: #33322e;
+  --skeleton-b: #3d3c37;
+
+  /* Shadows do little on a dark ground, so every surface also gets a hairline. */
+  --shadow-sm: 0 0 0 1px rgb(255 255 255 / 0.05), 0 1px 2px rgb(0 0 0 / 0.2);
+  --shadow-md: 0 0 0 1px rgb(255 255 255 / 0.06), 0 14px 30px -16px rgb(0 0 0 / 0.6);
+  --shadow-lg: 0 0 0 1px rgb(255 255 255 / 0.09), 0 32px 64px -24px rgb(0 0 0 / 0.7);
+
+  --hatch: repeating-linear-gradient(135deg, rgb(var(--ink-rgb) / 0.16) 0 1px, transparent 1px 6px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --fast: 0ms;
+    --base: 0ms;
+    --slow: 0ms;
+    --token: 0ms;
+  }
+}

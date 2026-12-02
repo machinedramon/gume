@@ -1,0 +1,5 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": { "types": ["@rsbuild/core/types"] },
+  "include": ["src", "e2e", "rsbuild.config.ts", "playwright.config.ts"]
+}

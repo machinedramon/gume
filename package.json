@@ -1,0 +1,16 @@
+{
+  "name": "renewal-workbench",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Customer renewal workbench — a prototype that keeps commercial value, risk evidence and actionable work apart.",
+  "workspaces": ["packages/*", "apps/*"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "npm run dev -w @rw/web",
+    "dev:api": "npm run dev -w @rw/api",
+    "build": "npm run build -w @rw/web && npm run build -w @rw/api",
+    "test": "npm run test -w @rw/domain && npm run test -w @rw/api",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "e2e": "npm run e2e -w @rw/web"
+  }
+}

@@ -1,0 +1,570 @@
+/* ── Status: a soft pill with a glyph; the glyph carries the grammar ────── */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.1875rem 0.5625rem 0.1875rem 0.4375rem;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+  color: var(--ink-soft);
+  background: rgb(var(--ink-rgb) / 0.06);
+}
+.glyph {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  flex: none;
+}
+/* Act now: the accent. A decision is waiting. */
+.status-act_now {
+  background: var(--accent-tint);
+  color: var(--accent-ink);
+}
+.status-act_now .glyph {
+  background: var(--accent);
+}
+/* Needs information: hatched. We do not know. */
+.status-needs_info {
+  background: var(--hatch);
+  outline: 1px dashed var(--line-strong);
+  outline-offset: -1px;
+}
+.status-needs_info .glyph {
+  outline: 1.5px dashed var(--ink-muted);
+  outline-offset: -1.5px;
+}
+/* Watch: observed, outlined, not yet urgent. */
+.status-watch {
+  background: transparent;
+  outline: 1px solid var(--line-strong);
+  outline-offset: -1px;
+}
+.status-watch .glyph {
+  outline: 1.5px solid var(--ink);
+  outline-offset: -1.5px;
+}
+.status-on_track .glyph {
+  background: var(--ink-muted);
+}
+
+/* ── EvidenceStrip: four readings in fixed columns ──────────────────────── */
+.strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+}
+.cell {
+  display: flex;
+  align-items: center;
+  gap: 0.3125rem;
+  min-width: 0;
+  padding: 0.25rem 0.4375rem;
+  border-radius: var(--radius-sm);
+  background: rgb(var(--ink-rgb) / 0.045);
+  font-size: var(--text-xs);
+  font-weight: 560;
+  color: var(--ink);
+}
+.cell svg {
+  width: 0.8125rem;
+  height: 0.8125rem;
+  flex: none;
+  color: var(--ink-muted);
+}
+.cellValue {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* On a narrow screen the four readings sit two by two, so none is cut. */
+@media (max-width: 480px) {
+  .strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+/* A risk rule matched this reading. */
+.cellRisk {
+  background: var(--accent-tint);
+  color: var(--accent-ink);
+}
+.cellRisk svg {
+  color: var(--accent-ink);
+}
+/* The reading is missing: hatched, never blank and never zero. */
+.cellUnknown {
+  background: var(--hatch);
+  outline: 1px dashed var(--line-strong);
+  outline-offset: -1px;
+  color: var(--ink-muted);
+}
+
+/*
+ * "Learned": a reading has just stopped being unknown. The hatching that
+ * stood for "we do not know" is swept off to the right, and what is left is
+ * the solid reading. Used on a strip cell and on a signal's icon.
+ */
+.learned {
+  position: relative;
+  overflow: hidden;
+}
+.learned::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--hatch), var(--surface-sunk);
+  outline: 1px dashed var(--line-strong);
+  outline-offset: -1px;
+  animation: hatch-away 900ms var(--ease) 120ms both;
+}
+@keyframes hatch-away {
+  from {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+  to {
+    clip-path: inset(0 0 0 100%);
+    opacity: 0.4;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .learned::after {
+    display: none;
+  }
+}
+
+/* ── Runway: the days left before renewal, drawn to scale ───────────────── */
+.runway {
+  position: relative;
+  height: 0.875rem;
+}
+/* The track: the days beyond the action window. */
+.runwayAxis {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 0.375rem;
+  border-radius: var(--radius-pill);
+  background: rgb(var(--ink-rgb) / 0.07);
+  transform: translateY(-50%);
+}
+/* The action window: the stretch where acting still counts. */
+.runwayWindow {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  height: 0.375rem;
+  border-radius: var(--radius-pill);
+  background: rgb(var(--ink-rgb) / 0.2);
+  transform: translateY(-50%);
+}
+.runwayToday {
+  display: none;
+}
+.runwayRenewal {
+  position: absolute;
+  top: 50%;
+  width: 0.6875rem;
+  height: 0.6875rem;
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: 0 0 0 2.5px var(--surface);
+  transform: translate(-50%, -50%);
+  transition: left var(--slow) var(--ease);
+}
+.runwayUrgent {
+  background: var(--accent);
+}
+/* Beyond the scale: an open diamond at the edge. */
+.runwayBeyond {
+  background: var(--surface);
+  box-shadow: inset 0 0 0 2px var(--ink-muted);
+}
+/* The plan's follow-up: a filled bar, because it is agreed. */
+.runwayFollowUp {
+  position: absolute;
+  top: 50%;
+  width: 3px;
+  height: 0.875rem;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  box-shadow: 0 0 0 2px var(--surface);
+  transform: translate(-50%, -50%);
+}
+.runwayLarge {
+  height: 1.25rem;
+}
+.runwayLarge .runwayAxis,
+.runwayLarge .runwayWindow {
+  height: 0.5rem;
+}
+.runwayLarge .runwayRenewal {
+  width: 0.9375rem;
+  height: 0.9375rem;
+}
+.runwayLarge .runwayFollowUp {
+  height: 1.125rem;
+}
+.runwayLegend {
+  position: relative;
+  height: 1rem;
+  margin-top: 0.125rem;
+  font-size: var(--text-2xs);
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+.runwayLegend span {
+  position: absolute;
+  top: 0;
+  white-space: nowrap;
+}
+
+/* ── Callout ────────────────────────────────────────────────────────────── */
+.callout {
+  display: flex;
+  gap: var(--s3);
+  padding: var(--s3) var(--s4);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  line-height: 1.45;
+}
+.callout > svg {
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.125rem;
+  flex: none;
+}
+.calloutTitle {
+  font-weight: 650;
+}
+/* Needs attention: the accent. */
+.callout-warn,
+.callout-danger {
+  background: var(--accent-tint);
+  color: var(--accent-strong);
+}
+/* Something not established: hatched. */
+.callout-info {
+  background: var(--hatch);
+  outline: 1px dashed var(--line-strong);
+  outline-offset: -1px;
+  color: var(--ink-soft);
+}
+/* Done and agreed: filled ink. */
+.callout-success {
+  background: var(--solid-bg);
+  color: var(--solid-fg);
+  box-shadow: inset 0 0 0 1px var(--solid-edge);
+}
+.callout-neutral {
+  background: var(--surface-sunk);
+  color: var(--ink-soft);
+}
+
+/* ── Section: a soft card. A small glyph in its label carries the grammar. */
+.section {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--surface);
+  border: 1px solid transparent;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+/* Interpreted, not established: the card itself is dashed. */
+.section-interpreted {
+  border: 1px dashed var(--line-strong);
+  background: transparent;
+  box-shadow: none;
+}
+.sectionHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s3);
+  padding: var(--s4) var(--s4) 0 var(--s5);
+}
+.sectionStep {
+  display: flex;
+  align-items: center;
+  gap: 0.4375rem;
+  margin-bottom: 0.125rem;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+.sectionGlyph {
+  width: 0.875rem;
+  height: 0;
+  border-top: 2px solid var(--ink);
+}
+.section-interpreted .sectionGlyph {
+  border-top-style: dashed;
+  border-top-color: var(--ink-muted);
+}
+.section-agreed .sectionGlyph {
+  width: 0.625rem;
+  height: 0.625rem;
+  border: 0;
+  border-radius: 3px;
+  background: var(--ink);
+}
+.sectionTitle {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+.sectionLede {
+  margin-top: 0.125rem;
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+.sectionBody {
+  /* Positioned, so screen-reader-only text inside is clipped with the rest
+     instead of stretching the page. */
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  padding: var(--s3) var(--s5) var(--s5);
+  overflow-y: auto;
+}
+
+/* ── EmptyState ─────────────────────────────────────────────────────────── */
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--s2);
+  padding: var(--s7) var(--s5);
+  text-align: center;
+  color: var(--ink-muted);
+}
+.emptyIcon {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-bottom: var(--s2);
+  border-radius: var(--radius-md);
+  background: var(--hatch);
+  outline: 1px dashed var(--line-strong);
+  outline-offset: -1px;
+  color: var(--ink-soft);
+}
+.emptyIcon svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.emptyTitle {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 650;
+  color: var(--ink);
+}
+.emptyText {
+  max-width: 36ch;
+  font-size: var(--text-sm);
+}
+.emptyAction {
+  margin-top: var(--s2);
+}
+.emptyAction a {
+  font-weight: 600;
+  color: var(--ink);
+  text-underline-offset: 3px;
+}
+
+/* ── Sheet: a dialog on wide screens, a drawer on phones ────────────────── */
+.sheet {
+  width: min(34rem, calc(100vw - 2rem));
+  max-height: min(46rem, calc(100dvh - 3rem));
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+.sheetWide {
+  width: min(52rem, calc(100vw - 2rem));
+}
+.sheet::backdrop {
+  background: var(--scrim);
+  backdrop-filter: blur(3px);
+}
+.sheet[open] {
+  display: flex;
+  animation: sheet-in var(--slow) var(--ease) both;
+}
+.sheet[open]::backdrop {
+  animation: backdrop-in var(--base) var(--ease) both;
+}
+.sheet[data-closing] {
+  animation: sheet-out var(--base) var(--ease) both;
+}
+.sheet[data-closing]::backdrop {
+  animation: backdrop-out var(--base) var(--ease) both;
+}
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+}
+@keyframes sheet-out {
+  to {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+}
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes backdrop-out {
+  to {
+    opacity: 0;
+  }
+}
+.sheetInner {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.sheetGrip {
+  display: none;
+}
+.sheetHead {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s4);
+  padding: var(--s5) var(--s4) var(--s3) var(--s5);
+}
+.sheetTitle {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+.sheetText {
+  margin-top: 0.25rem;
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+.sheetBody {
+  /* Positioned, so screen-reader-only text inside is clipped with the rest
+     instead of stretching the page. */
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  padding: var(--s2) var(--s5) var(--s5);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.sheetActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--s2);
+}
+@media (max-width: 720px) {
+  .sheet,
+  .sheetWide {
+    width: 100vw;
+    max-width: 100vw;
+    max-height: 92dvh;
+    margin: auto 0 0;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  }
+  .sheet[open] {
+    animation: drawer-in var(--slow) var(--ease) both;
+  }
+  .sheet[data-closing] {
+    animation: drawer-out var(--base) cubic-bezier(0.4, 0, 1, 1) both;
+  }
+  @keyframes drawer-in {
+    from {
+      transform: translateY(100%);
+    }
+  }
+  /* Leaves from wherever the finger let go of it. */
+  @keyframes drawer-out {
+    from {
+      transform: translateY(var(--drag-from, 0px));
+    }
+    to {
+      transform: translateY(100%);
+    }
+  }
+  /* The handle: the whole header can be pulled down to close. */
+  .sheetHead {
+    padding-top: 1.625rem;
+    touch-action: none;
+    cursor: grab;
+  }
+  .sheetGrip {
+    position: absolute;
+    top: 0.625rem;
+    left: 50%;
+    display: block;
+    width: 2.75rem;
+    height: 0.3125rem;
+    border-radius: var(--radius-pill);
+    background: var(--line-strong);
+    transform: translateX(-50%);
+  }
+  .sheetBody {
+    padding-bottom: calc(var(--s5) + env(safe-area-inset-bottom));
+  }
+}
+
+/* ── Toasts ─────────────────────────────────────────────────────────────── */
+.toasts {
+  position: fixed;
+  z-index: 50;
+  left: 50%;
+  bottom: calc(var(--s5) + 3.5rem);
+  display: grid;
+  gap: var(--s2);
+  transform: translateX(-50%);
+  pointer-events: none;
+  view-transition-name: toasts;
+}
+.toast {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  padding: var(--s3) var(--s4);
+  border-radius: var(--radius-pill);
+  background: var(--solid-bg);
+  color: var(--solid-fg);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  white-space: nowrap;
+  box-shadow:
+    inset 0 0 0 1px var(--solid-edge),
+    var(--shadow-md);
+  animation: toast-in var(--base) var(--ease);
+}
+.toast svg {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}

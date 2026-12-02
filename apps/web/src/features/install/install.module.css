@@ -1,0 +1,94 @@
+/*
+ * The install card. It floats over the corner of the stage on a wide screen
+ * and sits just above the tab bar on a phone. It is a layer of its own in
+ * view transitions, so the stage never slides over it.
+ */
+.card {
+  position: fixed;
+  right: var(--s5);
+  bottom: var(--s5);
+  z-index: 40;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--s3) var(--s4);
+  align-items: start;
+  width: min(24rem, calc(100vw - 2 * var(--s4)));
+  padding: var(--s4) var(--s3) var(--s4) var(--s4);
+  border-radius: var(--radius-lg);
+  background: var(--surface-raised);
+  color: var(--ink);
+  box-shadow: var(--shadow-lg);
+  view-transition-name: install-card;
+  animation: card-in var(--slow) var(--ease) both;
+}
+.card[data-leaving] {
+  animation: card-out var(--base) var(--ease) both;
+}
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+}
+@keyframes card-out {
+  to {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+}
+.icon {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 0.875rem;
+  box-shadow: var(--shadow-md);
+}
+.text {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+}
+.title {
+  font-family: var(--font-display);
+  font-size: 1.1875rem;
+  font-weight: 750;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+.body {
+  font-size: var(--text-sm);
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+.body strong {
+  font-weight: 650;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.inlineIcon {
+  width: 1rem;
+  height: 1rem;
+  vertical-align: -0.1875rem;
+}
+.actions {
+  display: flex;
+  gap: var(--s1);
+  margin-top: var(--s2);
+}
+.close {
+  margin: -0.375rem 0 0;
+}
+
+@media (max-width: 960px) {
+  .card {
+    left: var(--s3);
+    right: var(--s3);
+    bottom: calc(4.5rem + env(safe-area-inset-bottom));
+    width: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card[data-leaving] {
+    animation: none;
+  }
+}
